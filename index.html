@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherNow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">⛅ WeatherNow</div>
+        <div class="header-right">
+            <div class="search-wrap">
+                <input type="text" id="searchInput" placeholder="Search city..." autocomplete="off" />
+                <button id="searchBtn">Search</button>
+            </div>
+            <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+        </div>
+    </header>
+
+    <main>
+        <div id="errorMsg" class="error-msg" style="display:none"></div>
+
+        <!-- Hero Card -->
+        <div class="hero-card" id="heroCard">
+            <div class="hero-left">
+                <p class="hero-city" id="heroCity">London</p>
+                <p class="hero-country" id="heroCountry">United Kingdom</p>
+                <p class="hero-temp" id="heroTemp">--°C</p>
+                <p class="hero-condition" id="heroCondition">Loading...</p>
+                <div class="hero-details">
+                    <span id="heroHumidity">💧 --%</span>
+                    <span id="heroWind">💨 -- km/h</span>
+                    <span id="heroFeels">🌡️ --°C feels like</span>
+                </div>
+            </div>
+            <div class="hero-icon" id="heroIcon">⏳</div>
+        </div>
+
+        <!-- Forecast -->
+        <div class="forecast-section">
+            <h3 class="section-label">5-Day Forecast</h3>
+            <div class="forecast-grid" id="forecastGrid">
+                <div class="forecast-card skeleton"></div>
+                <div class="forecast-card skeleton"></div>
+                <div class="forecast-card skeleton"></div>
+                <div class="forecast-card skeleton"></div>
+                <div class="forecast-card skeleton"></div>
+            </div>
+        </div>
+
+        <!-- Popular Cities -->
+        <div class="cities-section">
+            <h3 class="section-label">Popular Cities</h3>
+            <div class="city-chips">
+                <button class="chip" onclick="loadCity('London')">🇬🇧 London</button>
+                <button class="chip" onclick="loadCity('Paris')">🇫🇷 Paris</button>
+                <button class="chip" onclick="loadCity('Tokyo')">🇯🇵 Tokyo</button>
+                <button class="chip" onclick="loadCity('New York')">🇺🇸 New York</button>
+                <button class="chip" onclick="loadCity('Dubai')">🇦🇪 Dubai</button>
+                <button class="chip" onclick="loadCity('Karachi')">🇵🇰 Karachi</button>
+                <button class="chip" onclick="loadCity('Sydney')">🇦🇺 Sydney</button>
+                <button class="chip" onclick="loadCity('Berlin')">🇩🇪 Berlin</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Built with OpenWeatherMap API &nbsp;·&nbsp; WeatherNow &copy; 2026</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
